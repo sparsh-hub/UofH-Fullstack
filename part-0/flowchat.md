@@ -5,6 +5,13 @@ sequenceDiagram
 
     browser->>server: GET https://studies.cs.helsinki.fi/exampleapp/notes
     activate server
+    server-->>browser: new_note
+    deactivate server
+
+    Note right of browser: The URL redirect(STATUS 302) causes another redirect to address's header location which is /notes(HTML DOCUMENT) which causes 3 more GET calls(css, js and json)
+
+    browser->>server: GET https://studies.cs.helsinki.fi/exampleapp/notes
+    activate server
     server-->>browser: HTML document
     deactivate server
 
